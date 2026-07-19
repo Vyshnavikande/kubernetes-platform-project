@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: cloudops-platform-service
+  labels:
+    app: cloudops-platform-dashboard
+spec:
+  type: {{ .Values.service.type }}
+  selector:
+    app: cloudops-platform-dashboard
+  ports:
+    - protocol: TCP
+      port: {{ .Values.service.port }}
+      targetPort: {{ .Values.service.targetPort }}

@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cloudops-platform-dashboard
+  namespace: platform-demo
+  labels:
+    app: cloudops-platform-dashboard
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: cloudops-platform-dashboard
+  template:
+    metadata:
+      labels:
+        app: cloudops-platform-dashboard
+    spec:
+      containers:
+        - name: cloudops-platform-dashboard
+          image: cloudops-platform-dashboard:v1
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 5000
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "300m"
+              memory: "256Mi"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 10
+            periodSeconds: 20
