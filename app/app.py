@@ -44,7 +44,7 @@ def home():
     <body>
         <header>
             <h1>CloudOps Platform Dashboard</h1>
-            <p>Production-grade Kubernetes platform demo using Helm, ArgoCD, GitOps, and Observability</p>
+            <p>Version 2 deployed through GitOps using ArgoCD and Helm</p>
         </header>
 
         <div class="container">

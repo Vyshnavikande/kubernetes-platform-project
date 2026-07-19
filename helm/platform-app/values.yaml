@@ -1,9 +1,9 @@
 replicaCount: 3
 
 image:
-  repository: cloudops-platform-dashboard
-  tag: v1
-  pullPolicy: Never
+  repository: vyshugarine/cloudops-platform-dashboard
+  tag: v2
+  pullPolicy: Always
 
 service:
   type: NodePort
